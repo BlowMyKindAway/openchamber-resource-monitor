@@ -486,7 +486,7 @@ class Sampler {
       view = buildTreeView({ members, processes, rootPid: this.rootPid, selfPid: this.selfPid, cpu, cores, commands, ports });
       this.lastView = view;
     } else {
-      view = this.lastView ?? { rootName: "OpenChamber", cpu: 0, memory: 0, groups: [], servers: [], outside: [] };
+      view = this.lastView ?? { rootName: "SnapyShock", cpu: 0, memory: 0, groups: [], servers: [], outside: [] };
     }
     const load = os.loadavg();
     const firstCpu = os.cpus()[0];
@@ -997,7 +997,7 @@ var statusView = (snapshot, locale) => {
     rows.push({
       kind: "line",
       id: "app",
-      label: "OpenChamber",
+      label: "SnapyShock",
       content: {
         kind: "chart",
         values: history,
@@ -1007,7 +1007,7 @@ var statusView = (snapshot, locale) => {
         step: snapshot.intervalMs / 1000
       },
       value: `${formatBytes(app.memory)} · ${formatPercent(app.cpu)}`,
-      tooltip: "Memory and CPU of OpenChamber, OpenCode, and everything they started. CPU is a percentage of total machine capacity: all logical cores together are 100%, on the same scale as the CPU line."
+      tooltip: "Memory and CPU of SnapyShock, OpenCode, and everything they started. CPU is a percentage of total machine capacity: all logical cores together are 100%, on the same scale as the CPU line."
     });
   }
   rows.push({

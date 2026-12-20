@@ -74,7 +74,7 @@ const appChart = mountChart({ color: COLORS.app, height: 44, capacity: HISTORY_P
 const appStack = el('div', 'stack');
 const appLegend = el('div', 'legend');
 const appCard = el('div', 'card', '', [
-  el('div', 'card-top', '', [el('span', 'label', 'OpenChamber'), el('span', 'grow'), appCpuValue]),
+  el('div', 'card-top', '', [el('span', 'label', 'SnapyShock'), el('span', 'grow'), appCpuValue]),
   appValue,
   el('div', 'sub', 'The app, OpenCode, and everything they started'),
   appChart.element,
@@ -108,7 +108,7 @@ const processesSection = el('section', 'section', '', [
 
 const outsideBox = el('div', 'list');
 const outsideSection = el('section', 'section', '', [
-  el('div', 'section-head', '', [el('span', 'label', 'OpenCode outside OpenChamber')]),
+  el('div', 'section-head', '', [el('span', 'label', 'OpenCode outside SnapyShock')]),
   outsideBox,
 ]);
 outsideSection.hidden = true;
@@ -436,7 +436,7 @@ const legendRow = (group: ProcessGroup): Keyed<ProcessGroup> => {
 };
 
 const WARNING_TEXT = {
-  'processes-unavailable': 'The process list could not be read just now. OpenChamber\'s numbers are from the last reading that worked.',
+  'processes-unavailable': 'The process list could not be read just now. SnapyShock\'s numbers are from the last reading that worked.',
   'ports-unavailable': 'Listening ports could not be read, so dev servers are not detected.',
 } as const;
 

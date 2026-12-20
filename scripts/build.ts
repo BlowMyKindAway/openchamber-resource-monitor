@@ -1,5 +1,5 @@
-// Builds the three committed bundles. OpenChamber installs this package from
-// Git without building it, so panel/main.js, status/main.js and
+// Builds the three committed bundles. OpenChamber and SnapyShock install this
+// package from Git without building it, so panel/main.js, status/main.js and
 // service/main.js are checked in.
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -24,6 +24,14 @@ for (const target of targets) {
     console.error(result.logs.map((log) => log.message).join('\n') || `Build failed: ${target.entry}`);
     process.exit(1);
   }
-  await writeFile(resolve(target.out), await artifact.text());
+  let code = await artifact.text();
+  if (!target.node) {
+    // The published @openchamber/sdk still posts on the old `openchamber.sdk`
+    // channel, while SnapyShock's host accepts only `snapyshock.sdk`. Rewrite
+    // the channel literal so the frames handshake on both hosts that read the
+    // renamed channel; a newer SDK without the old literal is unchanged.
+    code = code.replaceAll('"openchamber.sdk"', '"snapyshock.sdk"').replaceAll("'openchamber.sdk'", "'snapyshock.sdk'");
+  }
+  await writeFile(resolve(target.out), code);
   console.log(`${target.out}  ${(artifact.size / 1024).toFixed(1)} KB`);
 }

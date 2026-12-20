@@ -181,9 +181,9 @@ export class Sampler {
       view = buildTreeView({ members, processes, rootPid: this.rootPid, selfPid: this.selfPid, cpu, cores, commands, ports });
       this.lastView = view;
     } else {
-      // A failed read is not "OpenChamber uses nothing": keep the last view and
+      // A failed read is not "SnapyShock uses nothing": keep the last view and
       // the previous CPU times, so neither the chart nor the next reading drops to zero.
-      view = this.lastView ?? { rootName: 'OpenChamber', cpu: 0, memory: 0, groups: [], servers: [], outside: [] };
+      view = this.lastView ?? { rootName: 'SnapyShock', cpu: 0, memory: 0, groups: [], servers: [], outside: [] };
     }
 
     const load = os.loadavg();

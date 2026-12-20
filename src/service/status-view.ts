@@ -1,4 +1,4 @@
-// The Work Status section OpenChamber draws itself from `GET /status`, with
+// The Work Status section SnapyShock draws itself from `GET /status`, with
 // no frame (`contributes.statusSection.source`). Hosts that predate it load
 // status/index.html instead. The types mirror `GuestStatusView` in
 // @openchamber/sdk; the SDK version this package builds against predates it.
@@ -28,7 +28,7 @@ export const statusView = (snapshot: Snapshot, locale: string): StatusView => {
   setLocale(locale);
   const { system, app } = snapshot;
   const rows: Row[] = [];
-  // Without the process list the OpenChamber line would show a stale number as live.
+  // Without the process list the SnapyShock line would show a stale number as live.
   const processesMissing = snapshot.warnings.includes('processes-unavailable');
   if (processesMissing) {
     rows.push({ kind: 'note', id: 'processes', text: 'Could not read the process list; showing system totals only.', tone: 'warning' });
@@ -37,7 +37,7 @@ export const statusView = (snapshot: Snapshot, locale: string): StatusView => {
     rows.push({
       kind: 'line',
       id: 'app',
-      label: 'OpenChamber',
+      label: 'SnapyShock',
       content: {
         kind: 'chart',
         values: history,
@@ -47,7 +47,7 @@ export const statusView = (snapshot: Snapshot, locale: string): StatusView => {
         step: snapshot.intervalMs / 1000,
       },
       value: `${formatBytes(app.memory)} · ${formatPercent(app.cpu)}`,
-      tooltip: 'Memory and CPU of OpenChamber, OpenCode, and everything they started. CPU is a percentage of total machine capacity: all logical cores together are 100%, on the same scale as the CPU line.',
+      tooltip: 'Memory and CPU of SnapyShock, OpenCode, and everything they started. CPU is a percentage of total machine capacity: all logical cores together are 100%, on the same scale as the CPU line.',
     });
   }
   rows.push({

@@ -58,7 +58,7 @@ export const commandArguments = (name: string, command: string): string => {
   const unquoted = command.replace(/^"([^"]+)"/, '$1');
   if (!name || !/^([A-Za-z]:)?[\\/]/.test(unquoted)) return command;
   let index = -1;
-  // `.../OpenChamber Helper.app/Contents/MacOS/OpenChamber Helper --type=gpu`: the
+  // `.../SnapyShock Helper.app/Contents/MacOS/SnapyShock Helper --type=gpu`: the
   // executable is the occurrence followed by its arguments, not the bundle folder.
   while ((index = unquoted.indexOf(name, index + 1)) >= 0) {
     if (!/[\\/]/.test(unquoted[index - 1] ?? '')) continue;
@@ -87,7 +87,7 @@ const join = (...parts: string[]): string => parts.filter(Boolean).join(' · ');
 /**
  * What a process row says: a title people recognise and one muted detail line.
  * Electron helpers are named by their role (`Renderer`, `GPU`) instead of
- * `OpenChamber Helper (Renderer)` with a screen of flags.
+ * `SnapyShock Helper (Renderer)` with a screen of flags.
  */
 export const processLabel = (row: ProcessRow, role: 'root' | 'self' | 'other'): { title: string; detail: string } => {
   const ports = row.ports.map((port) => `:${port}`).join(' ');
@@ -120,20 +120,20 @@ export const platformName = (platform: string): string => {
 };
 
 export const GROUP_LABELS: Record<GroupId, string> = {
-  app: 'OpenChamber',
+  app: 'SnapyShock',
   opencode: 'OpenCode',
   terminals: 'Terminal',
 };
 
 /** Who started a dev server, in the words the user knows. */
 export const SERVER_ORIGIN: Record<GroupId, string> = {
-  app: 'OpenChamber',
+  app: 'SnapyShock',
   opencode: 'Agent',
   terminals: 'Terminal',
 };
 
 // The machine's series use status colours, which differ in every theme.
-// OpenChamber's parts are shades of the theme's primary colour, so the
+// SnapyShock's parts are shades of the theme's primary colour, so the
 // footprint reads as one thing split in three.
 export const COLORS = {
   cpu: 'var(--oc-info)',

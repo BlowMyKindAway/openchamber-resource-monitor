@@ -1,4 +1,4 @@
-// The Work Status section: what OpenChamber costs right now, the machine's
+// The Work Status section: what SnapyShock costs right now, the machine's
 // load, and the ports dev servers listen on. The rail panel has the detail.
 import { connectHost } from '@openchamber/sdk';
 import { applyHostReady } from '@openchamber/sdk/ui';
@@ -26,7 +26,7 @@ const meter = (color: string) => {
 
 const appChart = mountChart({ color: COLORS.app, height: 18, capacity: HISTORY_POINTS, format: formatBytes, intervalSeconds: POLL_MS / 1000 });
 const appValue = el('span', 'value num', '–');
-appValue.title = 'Memory and CPU of OpenChamber, OpenCode, and everything they started. CPU is a percentage of total machine capacity: all logical cores together are 100%, on the same scale as the CPU line.';
+appValue.title = 'Memory and CPU of SnapyShock, OpenCode, and everything they started. CPU is a percentage of total machine capacity: all logical cores together are 100%, on the same scale as the CPU line.';
 const cpuMeter = meter(COLORS.cpu);
 const cpuValue = el('span', 'value num', '–');
 const memoryMeter = meter(COLORS.memory);
@@ -34,7 +34,7 @@ const memoryValue = el('span', 'value num', '–');
 const ports = el('div', 'ports');
 const serversValue = el('span', 'value num');
 
-const appLine = el('div', 'line', '', [el('span', 'what', 'OpenChamber'), appChart.element, appValue]);
+const appLine = el('div', 'line', '', [el('span', 'what', 'SnapyShock'), appChart.element, appValue]);
 const cpuLine = el('div', 'line', '', [el('span', 'what', 'CPU'), cpuMeter.element, cpuValue]);
 const memoryLine = el('div', 'line', '', [el('span', 'what', 'Memory'), memoryMeter.element, memoryValue]);
 const serversLine = el('div', 'line', '', [el('span', 'what', 'Dev servers'), ports, serversValue]);
@@ -48,7 +48,7 @@ const portRow = (port: number): Keyed<number> => ({ element: portButton(host, po
 
 const render = (snapshot: Snapshot): void => {
   const { system, app } = snapshot;
-  // Without the process list the OpenChamber line would show a stale number as live.
+  // Without the process list the SnapyShock line would show a stale number as live.
   const processesMissing = snapshot.warnings.includes('processes-unavailable');
   note.hidden = !processesMissing;
   if (note.className !== 'note error') note.className = 'note error';
